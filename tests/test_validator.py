@@ -1,9 +1,6 @@
-
 import pandas as pd
 import pytest
-
 from src.validator import validate_columns, validate_data
-
 
 @pytest.fixture
 def valid_sales():

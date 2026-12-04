@@ -1,7 +1,5 @@
-
 from src.analytics import SalesAnalytics
 from src.pdf_report import PDFReport
-
 
 def test_export_creates_pdf(sales_df, tmp_path):
     analytics = SalesAnalytics(sales_df)

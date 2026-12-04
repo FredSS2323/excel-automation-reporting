@@ -1,11 +1,8 @@
-
 from pathlib import Path
-
 import pandas as pd
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 from openpyxl.chart import BarChart, LineChart, Reference
-
 from src.analytics import SalesAnalytics
 
 

@@ -1,9 +1,7 @@
-
 from pathlib import Path
 import pandas as pd
 from src.validator import validate_data
 from zipfile import BadZipFile
-
 
 class ExcelProcessor:
 

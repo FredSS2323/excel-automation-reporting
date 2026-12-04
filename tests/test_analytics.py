@@ -1,9 +1,6 @@
-
 import pandas as pd
 import pytest
-
 from src.analytics import SalesAnalytics
-
 
 @pytest.fixture
 def sales_df():

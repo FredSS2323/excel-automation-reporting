@@ -1,7 +1,5 @@
-
 import pandas as pd
 from openpyxl import load_workbook
-
 from src.analytics import SalesAnalytics
 from src.excel_exporter import ExcelExporter
 

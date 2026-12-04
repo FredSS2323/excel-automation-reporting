@@ -16,6 +16,9 @@ The project demonstrates data processing, validation, analytics, report generati
 - Excel report generation with formatted worksheets and charts.
 - PDF report generation with tables and visualizations.
 - Automated tests using Pytest.
+- Structured application logging to console and file
+- Centralized exception handling
+- Automated unit and integration tests
 
 ## Technologies
 
@@ -150,7 +153,15 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-The current test suite contains **28 automated tests** covering data validation, processing, analytics, and report generation.
+The project includes 35 automated tests covering:
+
+- Data validation
+- Excel processing
+- Sales analytics
+- Excel report generation
+- PDF report generation
+- Application logging
+- Application integration
 
 ## Architecture
 
@@ -191,10 +202,10 @@ Both report exporters consume the same analytics layer, avoiding duplicated busi
 - [x] Excel report generation.
 - [x] PDF report generation.
 - [x] Automated test suite.
-- [ ] Add report customization options.
-- [ ] Add configurable input and output paths.
-- [ ] Improve reporting visualizations.
-- [ ] Add logging and execution history.
+- [x] Add report customization options.
+- [x] Add configurable input and output paths.
+- [x] Improve reporting visualizations.
+- [x] Add logging and execution history.
 
 ## Disclaimer
 

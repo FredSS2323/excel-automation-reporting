@@ -1,13 +1,9 @@
-
 from io import BytesIO
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 import pandas as pd
-
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -21,7 +17,6 @@ from reportlab.platypus import (
     TableStyle,
     Image,
 )
-
 from src.analytics import SalesAnalytics
 
 

@@ -1,9 +1,6 @@
-
 import pandas as pd
 import pytest
-
 from src.processor import ExcelProcessor
-
 
 @pytest.fixture
 def valid_excel(tmp_path):
