@@ -1,71 +1,66 @@
 # Excel Automation & Reporting
 
-**Automated sales data processing, analytics and report generation using Python.**
+A Python-based automation tool for processing sales data, generating business analytics, and exporting professional reports in Excel and PDF formats.
 
-## Overview
-
-Excel Automation & Reporting is a Python application designed to automate spreadsheet processing, validate sales data, generate business insights and export structured reports.
-
-The project aims to reduce manual spreadsheet work and provide a reusable reporting solution for small businesses and professionals.
+The project demonstrates data processing, validation, analytics, report generation, automated testing, and modular software architecture.
 
 ## Features
 
-### Implemented
+- Excel spreadsheet ingestion using Pandas.
+- Input data validation and error handling.
+- Automated sales data processing.
+- Sales performance analytics.
+- Revenue analysis by product.
+- Sales performance by salesperson.
+- Monthly revenue tracking.
+- Excel report generation with formatted worksheets and charts.
+- PDF report generation with tables and visualizations.
+- Automated tests using Pytest.
 
-- Excel spreadsheet ingestion.
-- Data validation and integrity checks.
-- Automatic revenue calculation.
-- Sales analytics and business indicators.
-- Product performance analysis.
-- Salesperson performance analysis.
-- Monthly revenue aggregation.
-- Excel report generation.
-- Native Excel charts.
-- Automated tests with Pytest.
-
-### Planned
-
-- PDF report generation.
-- Command-line interface (CLI).
-- Configurable input and output paths.
-- Logging and improved error reporting.
-- Additional analytics and reporting options.
-
-## Technology Stack
+## Technologies
 
 | Technology | Purpose |
 |---|---|
-| Python | Core application |
-| Pandas | Data processing and analytics |
-| OpenPyXL | Excel reading, writing and charts |
-| ReportLab | PDF report generation (planned) |
+| Python | Main programming language |
+| Pandas | Data processing and analysis |
+| OpenPyXL | Excel file manipulation and charts |
+| Matplotlib | Data visualization |
+| ReportLab | PDF report generation |
 | Pytest | Automated testing |
-| Matplotlib | Data visualization (planned) |
 
 ## Project Structure
 
 ```text
 excel-automation-reporting/
+├── data/
+│   └── sample_sales.xlsx
+├── output/
+├── screenshots/
 ├── src/
+│   ├── __init__.py
 │   ├── validator.py
 │   ├── data_generator.py
 │   ├── processor.py
 │   ├── analytics.py
-│   └── excel_exporter.py
-├── data/
-│   └── sample_sales.xlsx
-├── output/
+│   ├── excel_exporter.py
+│   └── pdf_report.py
 ├── tests/
+│   ├── __init__.py
 │   ├── conftest.py
 │   ├── test_validator.py
 │   ├── test_processor.py
 │   ├── test_analytics.py
-│   └── test_excel_exporter.py
-├── screenshots/
-├── requirements.txt
+│   ├── test_excel_exporter.py
+│   └── test_pdf_report.py
 ├── generate_report.py
+├── requirements.txt
 └── README.md
 ```
+
+## Requirements
+
+- Python 3.10 or higher
+- pip
 
 ## Installation
 
@@ -80,7 +75,20 @@ Create a virtual environment:
 
 ```bash
 python3 -m venv .venv
+```
+
+Activate it:
+
+**Linux / macOS**
+
+```bash
 source .venv/bin/activate
+```
+
+**Windows**
+
+```powershell
+.venv\Scripts\activate
 ```
 
 Install dependencies:
@@ -91,69 +99,91 @@ pip install -r requirements.txt
 
 ## Usage
 
-Generate sample sales data:
+Make sure the input spreadsheet exists at:
 
-```bash
-python -m src.data_generator
+```text
+data/sample_sales.xlsx
 ```
 
-Generate an Excel report:
+Run the application:
 
 ```bash
 python generate_report.py
 ```
 
-The generated report will be available at:
+The application will:
+
+1. Load the Excel spreadsheet.
+2. Validate the input data.
+3. Process sales information.
+4. Calculate business metrics.
+5. Generate an Excel report.
+6. Generate a PDF report.
+
+Generated reports will be available in:
 
 ```text
-output/sales_report.xlsx
+output/
+├── sales_report.xlsx
+└── sales_report.pdf
 ```
+
+## Analytics
+
+The application calculates relevant sales indicators, including:
+
+- Total revenue.
+- Number of sales.
+- Total units sold.
+- Average sales ticket.
+- Revenue by product.
+- Sales performance by salesperson.
+- Monthly revenue evolution.
 
 ## Automated Tests
 
-Run the test suite:
+The project uses Pytest for automated testing.
+
+Run the complete test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-Current test coverage includes:
-
-- Data validation.
-- Excel processing.
-- Sales analytics.
-- Excel report generation.
-- Excel chart creation.
-
-**Current test suite: 25 passing tests.**
+The current test suite contains **28 automated tests** covering data validation, processing, analytics, and report generation.
 
 ## Architecture
 
-The application follows a modular structure with clear separation of responsibilities:
+The project follows a modular architecture, separating responsibilities into dedicated components:
 
-- `validator.py`: validates incoming spreadsheet data.
-- `processor.py`: handles Excel file ingestion.
-- `analytics.py`: calculates sales metrics and business insights.
-- `excel_exporter.py`: generates formatted Excel reports and charts.
-- `data_generator.py`: creates reproducible sample datasets.
+- `validator.py`: validates input data and required columns.
+- `data_generator.py`: generates sample sales data.
+- `processor.py`: loads and processes Excel spreadsheets.
+- `analytics.py`: calculates sales metrics and aggregations.
+- `excel_exporter.py`: generates formatted Excel reports.
+- `pdf_report.py`: generates PDF reports.
+- `generate_report.py`: coordinates the complete execution workflow.
+
+Both report exporters consume the same analytics layer, avoiding duplicated business calculations.
 
 ## Roadmap
 
-- [x] Project structure and environment setup.
-- [x] Sample data generation.
+- [x] Excel data ingestion.
 - [x] Data validation.
-- [x] Excel processing.
 - [x] Sales analytics.
 - [x] Excel report generation.
-- [x] Excel charts.
-- [ ] PDF report generation.
-- [ ] CLI interface.
-- [ ] Final documentation and screenshots.
+- [x] PDF report generation.
+- [x] Automated test suite.
+- [ ] Add report customization options.
+- [ ] Add configurable input and output paths.
+- [ ] Improve reporting visualizations.
+- [ ] Add logging and execution history.
 
 ## Disclaimer
 
-This project uses fictional sales data for development, demonstration and testing purposes.
+This project uses fictional sales data for demonstration and educational purposes.
 
 ## License
 
-License to be defined.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
