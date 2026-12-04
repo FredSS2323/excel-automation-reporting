@@ -166,6 +166,23 @@ The project follows a modular architecture, separating responsibilities into ded
 
 Both report exporters consume the same analytics layer, avoiding duplicated business calculations.
 
+## Screenshots
+
+### Excel Reports
+
+#### Summary
+![Excel Summary](screenshots/excel-summary.png)
+
+#### Products
+![Excel Products](screenshots/excel-products.png)
+
+#### Salespeople
+![Excel Sellers](screenshots/excel-sellers.png)
+
+#### Monthly Revenue
+![Monthly Revenue](screenshots/excel-monthly.png)
+
+
 ## Roadmap
 
 - [x] Excel data ingestion.
