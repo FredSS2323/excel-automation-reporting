@@ -1,12 +1,19 @@
 from pathlib import Path
+from zipfile import BadZipFile
 import pandas as pd
 from src.validator import validate_data
-from zipfile import BadZipFile
 
 class ExcelProcessor:
 
-    def __init__(self, file_path: str | Path):
+    def __init__(
+        self,
+        file_path: str | Path,
+        column_mapping: dict[str, str] | None = None,
+    ):
         self.file_path = Path(file_path)
+        self.column_mapping = (
+            dict(column_mapping) if column_mapping else None
+        )
 
     def load(self) -> pd.DataFrame:
         """
@@ -31,8 +38,6 @@ class ExcelProcessor:
                 f"O caminho informado não é um arquivo: {self.file_path}"
             )
 
-        
-
         try:
             df = pd.read_excel(
                 self.file_path,
@@ -49,20 +54,7 @@ class ExcelProcessor:
                 f"Falha ao ler o arquivo Excel: {error}"
             ) from error
 
-
-        
-
-        except (pd.errors.EmptyDataError, pd.errors.ParserError) as error:
-            raise ValueError(
-                f"Não foi possível interpretar a planilha: {error}"
-            ) from error
-
-        except (OSError, ImportError, ValueError) as error:
-            raise RuntimeError(
-                f"Falha ao ler o arquivo Excel: {error}"
-            ) from error
-
         if df.empty:
             raise ValueError("A planilha não possui registros.")
 
-        return validate_data(df)
+        return validate_data(df, self.column_mapping)

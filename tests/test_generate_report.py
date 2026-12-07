@@ -1,13 +1,25 @@
 import logging
 import generate_report
+import pandas as pd
 
 def test_main_success(monkeypatch, capsys):
     class FakeProcessor:
-        def __init__(self, file_path):
+        def __init__(self, file_path, column_mapping=None):
             self.file_path = file_path
+            self.column_mapping = column_mapping
 
         def load(self):
-            return ["registro1", "registro2"]
+            return pd.DataFrame({
+                "id_venda": [1, 2],
+                "data": ["2026-01-01", "2026-01-02"],
+                "produto": ["Produto A", "Produto B"],
+                "categoria": ["Categoria A", "Categoria B"],
+                "quantidade": [2, 3],
+                "preco_unitario": [100.0, 500.0],
+                "vendedor": ["João", "Maria"],
+                "faturamento": [200.0, 1500.0],
+            })
+
 
     class FakeAnalytics:
         def __init__(self, df):
@@ -55,7 +67,7 @@ def test_main_success(monkeypatch, capsys):
         FakePDFReport,
     )
 
-    result = generate_report.main()
+    result = generate_report.main([])
 
     captured = capsys.readouterr()
 
@@ -68,11 +80,14 @@ def test_main_success(monkeypatch, capsys):
 
 def test_main_handles_expected_error(monkeypatch, capsys):
     class FakeProcessor:
-        def __init__(self, file_path):
-            pass
+        def __init__(self, file_path, column_mapping=None):
+            self.file_path = file_path
+            self.column_mapping = column_mapping
 
         def load(self):
-            raise FileNotFoundError("Arquivo não encontrado")
+            raise FileNotFoundError(
+                f"Arquivo não encontrado: {self.file_path}"
+            )
 
     monkeypatch.setattr(
         generate_report,
@@ -80,7 +95,7 @@ def test_main_handles_expected_error(monkeypatch, capsys):
         FakeProcessor,
     )
 
-    result = generate_report.main()
+    result = generate_report.main([])
 
     captured = capsys.readouterr()
 
@@ -90,11 +105,13 @@ def test_main_handles_expected_error(monkeypatch, capsys):
 
 def test_main_handles_unexpected_error(monkeypatch, capsys):
     class FakeProcessor:
-        def __init__(self, file_path):
-            pass
+        def __init__(self, file_path, column_mapping=None):
+            self.file_path = file_path
+            self.column_mapping = column_mapping
 
         def load(self):
-            raise TypeError("Erro inesperado")
+            raise TypeError("Falha inesperada simulada")
+            
 
     monkeypatch.setattr(
         generate_report,
@@ -102,7 +119,7 @@ def test_main_handles_unexpected_error(monkeypatch, capsys):
         FakeProcessor,
     )
 
-    result = generate_report.main()
+    result = generate_report.main([])
 
     captured = capsys.readouterr()
 

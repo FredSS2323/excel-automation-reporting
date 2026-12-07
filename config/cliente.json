@@ -1,0 +1,9 @@
+{
+    "id_venda": "Código",
+    "data": "Data da venda",
+    "produto": "Item",
+    "categoria": "Departamento",
+    "quantidade": "Qtd",
+    "preco_unitario": "Valor unitário",
+    "vendedor": "Responsável"
+}
